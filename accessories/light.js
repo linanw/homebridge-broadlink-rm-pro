@@ -70,7 +70,7 @@ class LightAccessory extends SwitchAccessory {
         });
       }
       const brightness = (useLastKnownBrightness && state.brightness > 0) ? state.brightness : defaultBrightness;
-      if (brightness !== state.brightness || previousValue !== state.switchState) {
+      if (this.dataKeys('brightness').length && (brightness !== state.brightness || previousValue !== state.switchState)) {
         log(`${name} setSwitchState: (brightness: ${brightness})`);
 
         state.switchState = false;

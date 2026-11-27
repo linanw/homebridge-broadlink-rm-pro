@@ -1,10 +1,6 @@
 # Homebridge Broadlink RM Pro
 
-**After 7+ years of loyal service from this plugin, I'm an no longer using it. This makes maintaining it now impossible as I have no way to test changes.** 
-
-**I hope that someone will pick this up and build on it, as I did from @lprhodes. If I'm completely honest, I think the next step on this should be a full re-build to smooth out some of the imperfections. That has been my hope for the last two years but unfortunately that remained a hope and I never found the time.**
-
-**Good luck to anyone that can add to this wonderful community and keep this plug in alive. I'm happy to help if I can.**
+This public fork of kiwi-cam’s Broadlink RM Pro adds Homebridge Matter endpoints alongside the original HomeKit accessories. The upstream repository was archived in September 2026.
 
 ## Introduction
 Welcome to the Broadlink RM Mini and Broadlink RM Pro plugin for [Homebridge](https://github.com/nfarina/homebridge).
@@ -19,9 +15,13 @@ Thank you!
 
 ## Installation
 
-This plugin can be added via the Web interface, or if you perfer the terminal:
-   `npm install -g homebridge-broadlink-rm-pro`
-For more information, refer to the [documentation](https://broadlink.kiwicam.nz/#installation).
+Install the public beta in the same Homebridge installation or child bridge that hosts your Broadlink platform:
+
+```sh
+npm install -g @linanw/homebridge-broadlink-rm-pro@beta
+```
+
+For an upgrade, stop Homebridge, back up its storage directory, uninstall the unscoped `homebridge-broadlink-rm-pro` from that installation, and install this package. Start Homebridge with the original `BroadlinkRM` platform, accessory names and bridge username. If your config uses a fully qualified platform identifier or a plugins allowlist, update the package portion to `@linanw/homebridge-broadlink-rm-pro`. Keep plain `BroadlinkRM` wherever it was used. [Release notes, compatibility and rollback](docs/matter.md)
 
 ## Documentation
 

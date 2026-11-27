@@ -36,8 +36,9 @@ let homebridgeRef
 
 const BroadlinkRMPlatform = class extends HomebridgePlatform {
 
-  constructor (log, config = {}) {
-    super(log, config, homebridgeRef);
+  constructor (log, config = {}, api = homebridgeRef) {
+    super(log, config, api);
+    if (api) {require('./lib/platform.cjs').connect(this, api);}
   }
 
   addAccessories (accessories) {
@@ -91,7 +92,7 @@ const BroadlinkRMPlatform = class extends HomebridgePlatform {
     if (tvs.length > 0) {
       if (tvs.length > 0) {
         const TV = homebridgeRef.hap.Categories.TELEVISION;
-        homebridgeRef.publishExternalAccessories('homebridge-broadlink-rm', tvs.map(tv => createAccessory(tv, tv.name, TV, homebridgeRef, tv.subType)));
+        homebridgeRef.publishExternalAccessories(npmPackage.name, tvs.map(tv => createAccessory(tv, tv.name, TV, homebridgeRef, tv.subType)));
 
         log('');
         log(`**************************************************************************************************************`);
@@ -138,7 +139,7 @@ const BroadlinkRMPlatform = class extends HomebridgePlatform {
       // routing but is rejected by the device itself. Without this swap, even
       // packets with correct MAC bytes get dropped server-side and auth
       // never completes. Diagnosed 2026-05-05.
-      if (deviceType === 0x2227) deviceType = 0x520b;
+      if (deviceType === 0x2227) {deviceType = 0x520b;}
       
       // The Device class indexes `this.mac[5..0]` to write the MAC into the
       // request packet header (sendPacket, bytes 0x2a..0x2f), expecting a
@@ -166,7 +167,7 @@ const BroadlinkRMPlatform = class extends HomebridgePlatform {
       log(`**************************************************************************************************************`)
       log(`** Welcome to version \x1b[32m${npmPackage.version}\x1b[0m of the \x1b[34mHomebridge Broadlink RM Plugin\x1b[0m!`)
       log('** ')
-      log(`** Find out what's in the latest release here: \x1b[4mhttps://github.com/kiwi-cam/homebridge-broadlink-rm/blob/master/CHANGELOG.md\x1b[0m`)
+      log(`** Find out what's in the latest release here: \x1b[4mhttps://github.com/linanw/homebridge-broadlink-rm-pro/blob/master/CHANGELOG.md\x1b[0m`)
       log(`** `)
       log(`** If you like this plugin then please star it on GitHub or better yet`)
       log(`** buy me a drink using Paypal \x1b[4mhttps://paypal.me/kiwicamRM\x1b[0m.`)

@@ -1,23 +1,28 @@
 {
-  "name": "homebridge-broadlink-rm-pro",
+  "name": "@linanw/homebridge-broadlink-rm-pro",
   "displayName": "Homebridge Broadlink RM Pro",
-  "version": "4.4.21",
+  "version": "4.4.22-beta.1",
   "description": "Broadlink RM plugin (including the mini and pro) for homebridge with AC Pro and TV features",
-  "license": "ISC",
+  "license": "Apache-2.0",
   "scripts": {
     "release": "release-it",
     "lint": "eslint .",
-    "lint-fix": "eslint --fix ."
+    "lint-fix": "eslint --fix .",
+    "test": "node --test test/matter.test.cjs test/matterdesk.test.mjs",
+    "build": "node --check index.js && node --check platform.js && node --check lib/platform.cjs && node --check lib/matter.cjs",
+    "test:tarball": "node test/tarball-smoke.cjs"
   },
   "keywords": [
     "homebridge-plugin",
     "broadlink",
     "rm pro 3",
     "rm mini 3",
-    "rm4"
+    "rm4",
+    "supports-hap",
+    "supports-matter"
   ],
   "engines": {
-    "node": ">=7.6.0",
+    "node": ">=18.0.0",
     "homebridge": "^1.4.1 || ^2.0.0"
   },
   "author": {
@@ -26,7 +31,7 @@
   "funding": "https://paypal.me/kiwicamRM",
   "repository": {
     "type": "git",
-    "url": "git+ssh://git@github.com/kiwi-cam/homebridge-broadlink-rm.git"
+    "url": "git+https://github.com/linanw/homebridge-broadlink-rm-pro.git"
   },
   "dependencies": {
     "await-semaphore": "^0.1.3",
@@ -52,5 +57,24 @@
     "hap-nodejs": "^0.12.2",
     "mocha": "^11.7.1",
     "release-it": "^19.0.4"
-  }
+  },
+  "homepage": "https://github.com/linanw/homebridge-broadlink-rm-pro",
+  "bugs": {
+    "url": "https://github.com/linanw/homebridge-broadlink-rm-pro/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "index.js",
+    "platform.js",
+    "accessories",
+    "base",
+    "helpers",
+    "lib",
+    "test/helpers/fakeServiceManager.js",
+    "config-sample.json",
+    "docs",
+    "CHANGELOG.md"
+  ]
 }
