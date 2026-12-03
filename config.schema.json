@@ -1,0 +1,10 @@
+{
+  "pluginAlias": "BroadlinkRM",
+  "pluginType": "platform",
+  "singular": false,
+  "customUi": true,
+  "schema": {
+    "type": "object",
+    "properties": {}
+  }
+}

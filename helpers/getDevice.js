@@ -60,6 +60,11 @@ const startPing = (device, log) => {
 }
 
 const discoveredDevices = {};
+const discoveryListeners = new Set();
+const onDiscovery = listener => {
+  discoveryListeners.add(listener);
+  return () => discoveryListeners.delete(listener);
+};
 const manualDevices = {};
 let discoverDevicesInterval;
 
@@ -81,17 +86,14 @@ const discoverDevices = (automatic = true, log, logLevel, deviceDiscoveryTimeout
   }
 
   broadlink.on('deviceReady', (device) => {
-    let macAddressParts, macAddress;
-    if (device.mac.includes(":")) {
-      macAddress = device.mac;
-    }else{
-      macAddressParts = device.mac.toString('hex').match(/[\s\S]{1,2}/g) || [];
-      macAddress = macAddressParts.join(':');
-    }
-    device.host.macAddress = macAddress;
+    const raw = Buffer.isBuffer(device.mac) ? device.mac.toString('hex') : device.mac;
+    const pairs = typeof raw === 'string' ? raw.match(/../g) : [];
+    device.host.macAddress = typeof raw === 'string' && raw.includes(':') ? raw : (pairs || []).join(':');
 
     log(`\x1b[35m[INFO]\x1b[0m Discovered ${device.model} (${device.type.toString(16)}) at ${device.host.address} (${device.host.macAddress})`);
     addDevice(device);
+    const first = Object.values(discoveredDevices)[0];
+    for (const listener of discoveryListeners) {listener(device, first);}
 
     startPing(device, log);
     startKeepAlive(device, log);
@@ -152,4 +154,4 @@ const getDevice = ({ host, log, learnOnly }) => {
   return device;
 }
 
-module.exports = { getDevice, discoverDevices, addDevice };
+module.exports = { getDevice, discoverDevices, addDevice, onDiscovery };

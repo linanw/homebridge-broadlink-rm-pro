@@ -1,0 +1,53 @@
+<section aria-labelledby="inventory-title">
+  <div class="d-flex justify-content-between align-items-center">
+    <h5 id="inventory-title">Device information</h5>
+    <button id="refresh" type="button" class="btn btn-link">Refresh</button>
+  </div>
+  <p id="description" class="small text-muted"></p>
+  <div class="table-responsive"><table class="table table-sm">
+    <thead><tr id="head"></tr></thead><tbody id="rows"></tbody>
+  </table></div>
+  <p id="status" role="status"></p>
+</section>
+<script>
+(async () => {
+  const byId = id => document.getElementById(id);
+  const lang = typeof homebridge.i18nCurrentLang === 'function' ? await homebridge.i18nCurrentLang().catch(() => navigator.language) : navigator.language;
+  const zh = /^zh/i.test(lang);
+  const t = (en, cn) => zh ? cn : en;
+  byId('inventory-title').textContent = t('Device information', '设备信息');
+  byId('refresh').textContent = t('Refresh', '刷新');
+  byId('description').textContent = t("Remote accessories show their configured or plugin-generated ID and their transmitter’s last known address. Transmitters use their hardware MAC as the device ID. Open the plugin menu’s JSON Config editor to edit your existing configuration.", "遥控配件显示配置或插件生成的设备 ID，以及发射器上次记录的地址。发射器的设备 ID 为硬件 MAC。可在插件菜单的 JSON 配置编辑器中修改现有配置。");
+  for (const title of (zh ? ["配件", "设备 ID", "发射器 IP", "发射器 MAC"] : ["Accessory", "Device ID", "Transmitter IP", "Transmitter MAC"])) {
+    const th = document.createElement('th');
+    th.scope = 'col';
+    th.textContent = title;
+    byId('head').append(th);
+  }
+  async function refresh() {
+    byId('refresh').disabled = true;
+    byId('status').textContent = t('Loading…', '正在读取…');
+    try {
+      const rows = await homebridge.request('/device-identifiers');
+      byId('rows').replaceChildren();
+      for (const cells of rows) {
+        const tr = document.createElement('tr');
+        for (const cell of cells) {
+          const td = document.createElement('td');
+          td.textContent = cell || t('Unavailable', '未提供');
+          tr.append(td);
+        }
+        byId('rows').append(tr);
+      }
+      byId('status').textContent = rows.length ? '' : t('No devices recorded yet.', '暂无设备记录。');
+    } catch {
+      byId('status').textContent = t('Could not read device information.', '无法读取设备信息。');
+    } finally {
+      byId('refresh').disabled = false;
+      homebridge.fixScrollHeight();
+    }
+  }
+  byId('refresh').addEventListener('click', refresh);
+  await refresh();
+})();
+</script>
